@@ -1,0 +1,1 @@
+"""Pose optimization algorithms."""

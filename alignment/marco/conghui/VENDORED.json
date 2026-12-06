@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "source": {
+    "archive": "conghui_pipeline_handoff_20261005.tar.gz",
+    "archive_sha256": "b0195f7f6cbd98d096e595213338e79c350367cda2f4b4332b628d86525a9bed",
+    "snapshot": "source_snapshot/conghui; per-file hashes from the archive SOURCE_MANIFEST.json"
+  },
+  "files": {
+    "conghui/compat/path_aliases.json": {
+      "change": "new: no historical Conghui workspace aliases in ReconSceneNet; paths retain local semantics"
+    },
+    "conghui/__init__.py": {
+      "snapshot_sha256": "bb5783fc01edcacb62bbcb0f3115469eb04f03bcd051600e2e0f8ae1cbf6ea74",
+      "original_path": "/home/yuantao/conghui/__init__.py"
+    },
+    "conghui/configs/resources.json": {
+      "snapshot_sha256": "b529d6be0a0b62b4579d6abee5fb6aa734c08ee92d2ac2f70213e6dab218687c",
+      "original_path": "/home/yuantao/conghui/configs/resources.json",
+      "change": "CUHK-04 machine paths; edit on another machine"
+    },
+    "conghui/pipeline/__init__.py": {
+      "snapshot_sha256": "ddfae7bb25a1721acc614ad3b742fb362a7f4a91a206d005f30d4f56a22dc6da",
+      "original_path": "/home/yuantao/conghui/pipeline/__init__.py"
+    },
+    "conghui/pipeline/coordinate_frames.py": {
+      "snapshot_sha256": "48cdb07343c5a112030a09a6861f8d7fabde08552ca3c37b13d1dd8288d1d23f",
+      "original_path": "/home/yuantao/conghui/pipeline/coordinate_frames.py"
+    },
+    "conghui/pipeline/initialization/__init__.py": {
+      "snapshot_sha256": "e48cbfdd8f8a0750b650cdcd094f890e58f2914585786797b138eef4d9870cb2",
+      "original_path": "/home/yuantao/conghui/pipeline/initialization/__init__.py"
+    },
+    "conghui/pipeline/initialization/face_center.py": {
+      "snapshot_sha256": "80316ae7e5b8f4fa7389f46c004303126d0c32f1d2db28327976934673516639",
+      "original_path": "/home/yuantao/conghui/pipeline/initialization/face_center.py"
+    },
+    "conghui/pipeline/input/__init__.py": {
+      "snapshot_sha256": "ebdcb74c4fd6580898f27ef3a38a1e9bd5f52fe67d7d5f7deb7055a47ad62bf4",
+      "original_path": "/home/yuantao/conghui/pipeline/input/__init__.py"
+    },
+    "conghui/pipeline/input/adapters.py": {
+      "snapshot_sha256": "ac58481594c39e2fa348dbb4265f418200144b4ac014f0274305e83dfb7eb162",
+      "original_path": "/home/yuantao/conghui/pipeline/input/adapters.py"
+    },
+    "conghui/pipeline/input/lasa1m.py": {
+      "change": "new: LASA1M ANNOTATE adapter; explicit independent CA1M RGB/depth calibration and ray-based depth lookup; legacy scale folding and OBB -> face-centre inputs"
+    },
+    "conghui/pipeline/input/object_data.py": {
+      "snapshot_sha256": "91c9e7252cf7f37909bc651c3a8ef0f651c596301737ea7231992297e6a3c4b8",
+      "original_path": "/home/yuantao/conghui/pipeline/input/object_data.py",
+      "change": "sample_sensor dispatches depth_policy lasa1m_gt_depth_mm to conghui.pipeline.input.lasa1m.sample_depth"
+    },
+    "conghui/pipeline/input/sensor_depth.py": {
+      "snapshot_sha256": "66ed48bab5a14bbb6b6cc885d28e86b04e054968183e9e208fb2e330148ac0dc",
+      "original_path": "/home/yuantao/conghui/pipeline/input/sensor_depth.py"
+    },
+    "conghui/pipeline/matching/__init__.py": {
+      "snapshot_sha256": "59e8c8d2592f24b113ec1f457f53679c2fd7160b6eb1b62d559ba867211d819c",
+      "original_path": "/home/yuantao/conghui/pipeline/matching/__init__.py"
+    },
+    "conghui/pipeline/matching/marco.py": {
+      "snapshot_sha256": "af6154adfce9ca24efc94e385824fa2e3992637eb17687529c2e87a2cb15cd31",
+      "original_path": "/home/yuantao/conghui/pipeline/matching/marco.py"
+    },
+    "conghui/pipeline/matching/mask_clip.py": {
+      "snapshot_sha256": "7f89f31b5b116b1538cc96acc16d9a671645e00a70bba36290bd2092c2d2490f",
+      "original_path": "/home/yuantao/conghui/pipeline/matching/mask_clip.py"
+    },
+    "conghui/pipeline/matching/mask_metadata.py": {
+      "snapshot_sha256": "04555c89ccd718ad5367881c6c66308c0f9c2d9fd722cf16888e44be2f52e1c9",
+      "original_path": "/home/yuantao/conghui/pipeline/matching/mask_metadata.py"
+    },
+    "conghui/pipeline/paths.py": {
+      "snapshot_sha256": "9392003c1f4587fd01c9dfc568df60fdb120b59237ef9da2990d58425ed6b399",
+      "original_path": "/home/yuantao/conghui/pipeline/paths.py"
+    },
+    "conghui/pipeline/refinement/__init__.py": {
+      "snapshot_sha256": "3617cc6e10effec5b7a4e197e9603f1065be6bc611973f4050fda4c058d2efa8",
+      "original_path": "/home/yuantao/conghui/pipeline/refinement/__init__.py"
+    },
+    "conghui/pipeline/refinement/dense.py": {
+      "snapshot_sha256": "4670191b721dbf80fad59c2a79c9780e6b8960153ba4aff110ce682e3182e154",
+      "original_path": "/home/yuantao/conghui/pipeline/refinement/dense.py",
+      "change": "_project_parameters honours optional cfg rotation_axis_world (gravity lock); absent key = original behaviour"
+    },
+    "conghui/pipeline/refinement/point3d.py": {
+      "snapshot_sha256": "3fa1b155ff18eaa475630b46555cb86cdfefc1e08d931f10f7226f260abe42d9",
+      "original_path": "/home/yuantao/conghui/pipeline/refinement/point3d.py"
+    },
+    "conghui/pipeline/refinement/reprojection.py": {
+      "snapshot_sha256": "2aa28cc3d7beaa154af57e43382c52ab62cbec4b59abbd50c480a4cc216efb29",
+      "original_path": "/home/yuantao/conghui/pipeline/refinement/reprojection.py"
+    },
+    "conghui/pipeline/refinement/schedule.py": {
+      "snapshot_sha256": "c408de7408ba96cdd1095861d4efb8aed63b00fc4f3a12ef20c703ddd61a283a",
+      "original_path": "/home/yuantao/conghui/pipeline/refinement/schedule.py"
+    },
+    "conghui/pipeline/refinement/test_schedule.py": {
+      "snapshot_sha256": "9aaf46bcdb6cdb0092173e1586a1769b088c9092135c4f7e6ac25e6ae8b3c2ba",
+      "original_path": "/home/yuantao/conghui/pipeline/refinement/test_schedule.py"
+    },
+    "conghui/pipeline/rendering/__init__.py": {
+      "snapshot_sha256": "7cdc6c3f1fc62ce3d39d7795b3c58dac6182b96f2cfa35b6478c430718f48c24",
+      "original_path": "/home/yuantao/conghui/pipeline/rendering/__init__.py"
+    },
+    "conghui/pipeline/rendering/mesh.py": {
+      "snapshot_sha256": "410748a1f7dde7b37165c16ee618804984c5ed6bfe48515e37806daba62d4b56",
+      "original_path": "/home/yuantao/conghui/pipeline/rendering/mesh.py"
+    },
+    "conghui/pipeline/rendering/previews.py": {
+      "snapshot_sha256": "3abdff6e794e66448dbafec32b4e054c88fe80ac826546954ad818dbf9434e08",
+      "original_path": "/home/yuantao/conghui/pipeline/rendering/previews.py"
+    },
+    "conghui/pipeline/resources.py": {
+      "snapshot_sha256": "9f1ce30ba09cf9d72cb899e9f0ff75164faa8d46fd08cc256f9d2453a0d83789",
+      "original_path": "/home/yuantao/conghui/pipeline/resources.py"
+    },
+    "conghui/pipeline/generation/handoff/__init__.py": {
+      "snapshot_sha256": "5512366f6db92d636e4fa537388c37a0b57e255b9219605889f0db3c388b5fd6",
+      "original_path": "/home/yuantao/conghui/pipeline/generation/handoff/__init__.py"
+    },
+    "conghui/pipeline/generation/handoff/export.py": {
+      "snapshot_sha256": "8a4d470a4dd0f0dd5c3a7a2a4e6104efb69273201b9f257289b3bec7f5e7728a",
+      "original_path": "/home/yuantao/conghui/pipeline/generation/handoff/export.py"
+    },
+    "conghui/pipeline/generation/__init__.py": {
+      "change": "new: generation package marker"
+    }
+  }
+}

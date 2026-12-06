@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "machine": "portable",
+  "note": "Default portable resource paths for MARCO alignment. Override via MARCO_ROOT, MARCO_CKPT, TORCH_HUB, or RECONVIAGEN_ASSETS environment variables.",
+  "paths": {
+    "marco_root": ".",
+    "marco_checkpoint": "checkpoints/marco_release.pth",
+    "torch_hub": "~/.cache/torch/hub",
+    "galbot_raw": "."
+  }
+}

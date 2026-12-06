@@ -1,0 +1,4 @@
+interface:
+  display_name: "ReconViaGen 室内场景重建"
+  short_description: "GT-3D-free editable 3D reconstruction for any indoor room (ScanNet++, Xperience-2, or custom calibrated RGB-D)."
+  default_prompt: "Use $reconviagen-scene to reconstruct the indoor room without GT 3D leakage, refine small objects with n032000_s020000 + SAM3 split, build editable architecture/fixtures with metered Astra, and run Stage D color projection + same-camera QA."

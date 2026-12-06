@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environments & secrets
+.env
+.env.*
+!.env.example
+env.local
+.aws/
+*.key
+*.pem
+
+# Checkpoints, datasets, and run outputs
+checkpoints/
+data/
+data_debug/
+outputs/
+logs/
+lightning_logs/
+wandb/
+work/
+
+# Media / large binary artifacts
+*.ckpt
+*.pth
+*.pt
+*.safetensors
+*.bin
+*.glb
+*.ply
+*.blend
+*.blend1
+*.mp4
+*.tar
+*.tar.gz
+*.zip
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
