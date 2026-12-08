@@ -76,9 +76,10 @@ ReconViaGen (branch: reconviagen-agent)
 │   └── reconviagen-scene/                # Complete Agent Skill (SKILL.md, references, scripts, profiles)
 │       ├── SKILL.md
 │       ├── agents/openai.yaml
-│       ├── references/                   # Workflow guides (hybrid-clean-universal, metered-reviews, ...)
+│       ├── references/                   # Workflow guides (hybrid-articulated-v2, hybrid-clean-universal, ...)
 │       ├── scripts/                      # Registration, seed selection, Astra loop, Stage-D color proj
 │       └── profiles/
+│           ├── hybrid-articulated-v2/    # Flagship articulated router + 0.6mm QEM + v2.1 zero-API rescue
 │           ├── hybrid-clean-universal/   # Unified 4-stage universal hybrid scaling ($0.50-$20+)
 │           └── native-scaling/           # Legacy v8 prominent-object & contact grounding helpers
 └── .agents/
@@ -186,7 +187,20 @@ python "$SK/refine_flagged_objects.py" --scene <SCENE_ID> --room <ROOM_DIR>
 
 This repository ships the skill directly at `skills/reconviagen-scene/` and symlinks it at `.agents/skills/reconviagen-scene` for automatic discovery by coding agents.
 
-### Option A: Unified Universal Hybrid Clean Scaling (`$0.50` – `$20+` API budget)
+### Option A (Recommended): Unified Articulated Hybrid (`hybrid-articulated-v2`)
+
+Routes genuinely articulated planar objects (cabinets, drawers, wardrobes, nightstands, doors, windows, microwaves, fridges, ovens, dishwashers — strictly excluding chairs/sofas/binders) to parametric GPT authoring with 40-frame Manhattan-snapped OBBs & floor/wall completion, runs parallel `0.6 mm` Open3D Quadric Decimation + semantic PBR (`26×–37×` smaller `.blend`, `~3.9×` faster Cycles), adds v2.1 `$0`-API missing small-object rescue + Neutral-0.35 delighting albedo baking, and verifies every declared joint with a real 65% open-door/open-drawer actuation render:
+
+```bash
+python skills/reconviagen-scene/profiles/hybrid-articulated-v2/run_unified_hybrid.py \
+  --scene <SCENE_ID> \
+  --budget 1.00 \
+  --gpu 0 \
+  --rescue-gpus 0,1,2 \
+  --run-stage-d
+```
+
+### Option B: Static Universal Hybrid Clean Scaling (`$0.50` – `$20+` API budget)
 
 Fuses Stage-0 `$0`-API Track A/B gating & physical contact grounding, Stage-1 native Blender 5.2 + Astra scene authoring, Stage-2 VLM → SAM3 → `n032000_s020000` missing small-object rescue, Stage-3 OCIO AgX exposure & scalar PBR calibration, and Stage-3b local ROI Cycles PSNR pruning:
 
@@ -200,7 +214,7 @@ python skills/reconviagen-scene/profiles/hybrid-clean-universal/run_universal_hy
   --out-root outputs/hybrid_clean_universal
 ```
 
-### Option B: Metered From-Scratch Pipeline + Stage-D Delighting Color Projection
+### Option C: Metered From-Scratch Pipeline + Stage-D Delighting Color Projection
 
 ```bash
 SK=skills/reconviagen-scene/scripts
